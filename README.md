@@ -10,7 +10,17 @@ Dex routes supported commands directly to Windows. Questions go to a local langu
 
 <br clear="right">
 
-## Quick start
+## Install Dex for Windows
+
+[**Download Dex Setup for Windows x64**](https://github.com/Shubhamf4x/dex-desktop-assistant/releases/download/v1.0.0/Dex-Setup-1.0.0-x64.exe) · [Release notes and checksum](https://github.com/Shubhamf4x/dex-desktop-assistant/releases/latest)
+
+1. Run the installer on Windows 10 or 11 x64. Allow 6 GB of free disk space and keep your internet connection active during setup.
+2. Setup includes Python and downloads about 2.5 GB of additional files from Hugging Face and PyPI. It verifies each download with SHA-256. You do not need a developer account, an API key or a separate Python installation.
+3. Launch **Dex** from Start. Type `help` or allow microphone access and say **“Hey Dex, open Calculator.”**
+
+The installer is unsigned. Windows may show an unknown publisher warning. Verify the file against the SHA-256 checksum on the release page. To uninstall, exit Dex from the tray and use **Settings → Apps**. Your personal profile remains on this PC.
+
+## Run from source
 
 Use Windows 10 or 11 x64, Python 3.12 x64 with Tk, and several gigabytes of free disk space. Setup needs internet access to download Python packages, models, and Windows runtimes. A microphone is optional for typed chat.
 
@@ -68,7 +78,7 @@ If the meter stays flat, check Windows microphone permissions for desktop apps. 
 | Command routing and Windows actions | `desktop.py`, `pc_status.py`, `system_controls.py` |
 | Wake detection and calibration | sherpa-onnx, Vosk, WebRTC VAD |
 | English transcription | whisper.cpp, Whisper small.en, Silero VAD, GTCRN |
-| Chat | Qwen2.5-3B-Instruct through llama.cpp on loopback |
+| Chat | Qwen3-4B-Instruct-2507 through llama.cpp on loopback |
 | Speech | Kokoro ONNX with Michael |
 | Interface | Tk, ModernGL, Pillow fallback, pystray |
 
@@ -93,6 +103,14 @@ Start-Process .\dist\Dex\Dex.exe -ArgumentList '--self-test' -Wait
 ```
 
 Keep `Dex.exe` beside its `_internal` directory. The executable depends on the bundled runtime and models.
+
+### Build the online installer
+
+Use Inno Setup 6.7.3 and Visual Studio 2022 with the x64 C++ redistributable files installed. Start from the prepared Python environment with PyInstaller installed. The installer build uses a separate staging directory and leaves the portable build untouched.
+
+- Run `.\.venv\Scripts\python.exe build_dex.py --installer`.
+- Run `.\.venv\Scripts\python.exe audit_release.py --installer` and check for zero findings.
+- Compile `Dex.iss` with Inno Setup. The result is written to `build\release`.
 
 ## License and credits
 

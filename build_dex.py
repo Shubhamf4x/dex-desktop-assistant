@@ -6,10 +6,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
+installer = "--installer" in sys.argv
+output = ROOT / "build" / "installer" if installer else ROOT / "dist"
 args = [
     sys.executable,
     "-m",
     "PyInstaller",
+    "--distpath",
+    str(output),
     "--onedir",
     "--windowed",
     "--noconfirm",
@@ -22,8 +26,6 @@ args = [
     "wake_words.txt;.",
     "--copy-metadata",
     "kokoro-onnx",
-    "--copy-metadata",
-    "phonemizer",
     "--hidden-import",
     "pystray._win32",
     "--hidden-import",
@@ -47,11 +49,20 @@ args = [
     "--exclude-module",
     "pandas",
 ]
-for package in ("espeakng_loader", "sherpa_onnx", "vosk", "kokoro_onnx"):
+packages = ["sherpa_onnx", "vosk", "kokoro_onnx"]
+if installer:
+    for package in ("espeakng_loader", "phonemizer"):
+        args += ["--exclude-module", package]
+    for package in ("joblib", "attrs", "dlinfo", "typing_extensions", "weakref", "ctypes.util"):
+        args += ["--hidden-import", package]
+else:
+    packages.append("espeakng_loader")
+    args += ["--copy-metadata", "phonemizer"]
+for package in packages:
     args += ["--collect-binaries", package, "--collect-data", package]
 args.append("dex.py")
 subprocess.run(args, check=True)
-target = ROOT / "dist" / "Dex"
+target = output / "Dex"
 model = ROOT / "models"
 dst = target / "_internal" / "models"
 
@@ -62,8 +73,9 @@ def include(source):
     shutil.copyfile(source, dest)
 
 
+if not installer:
+    include(model / "chat.gguf")
 for name in (
-    "chat.gguf",
     "ggml-silero-v6.2.0.bin",
     "ggml-small.en-q5_1.bin",
     "gtcrn_simple.onnx",
@@ -111,4 +123,8 @@ shutil.copyfile(ROOT / "LICENSE", target / "LICENSE.txt")
 shutil.copyfile(ROOT / "README.md", target / "README.md")
 (target / "docs").mkdir(exist_ok=True)
 shutil.copyfile(ROOT / "docs/orb.png", target / "docs/orb.png")
+if installer:
+    from release_files import prepare
+
+    prepare(target)
 print("Dex build ready")

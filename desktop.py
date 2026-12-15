@@ -348,7 +348,7 @@ def sequence(text):
 
 
 CAPABILITIES = (
-    "I run locally on your PC using Qwen 2.5 for chat. I can launch apps, control Spotify, "
+    "I run locally on your PC using Qwen for chat. I can launch apps, control Spotify, "
     "check your battery, manage windows and set reminders. I use your Windows account's permissions "
     "and only run supported commands. Type 'help' for the list."
 )

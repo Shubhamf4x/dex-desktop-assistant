@@ -1,12 +1,15 @@
 import os
 import re
+import sys
 import unicodedata
+from importlib.metadata import distribution
 from pathlib import Path
 
 import PIL.ImageFont
 from PyInstaller.archive.readers import CArchiveReader
 
-pkg = Path(__file__).resolve().parent / "dist" / "Dex"
+root = Path(__file__).resolve().parent
+pkg = (root / "build/installer" if "--installer" in sys.argv else root / "dist") / "Dex"
 profiles = [os.environ.get(k, "") for k in ("USERPROFILE", "USERNAME")]
 markers = [
     s.lower().encode(enc)
@@ -33,6 +36,14 @@ def scan(name, data):
         issues.append((name, "key pattern"))
     if name == "_internal/unicodedata.pyd" and data == Path(unicodedata.__file__).read_bytes():
         return
+    if name.startswith("Licenses/"):
+        for package in ("pillow", "pyinstaller"):
+            if name.startswith(f"Licenses/{package}-"):
+                dist = distribution(package)
+                for entry in dist.files or ():
+                    if entry.name.lower().startswith(("license", "copying")):
+                        if Path(dist.locate_file(entry)).read_bytes() == data:
+                            return
     data = data.lower()
     if any(token in data for token in markers):
         issues.append((name, "local user marker"))
