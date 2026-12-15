@@ -1,0 +1,42 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Prepare dependencies
+        run: |
+          .\setup.ps1 -InstallerOnly
+          .\.venv\Scripts\python.exe -m pip install pyinstaller==6.22.3
+      - name: Run tests
+        run: .\.venv\Scripts\python.exe -m unittest discover
+      - name: Package Dex
+        run: .\.venv\Scripts\python.exe build_dex.py --installer
+      - name: Audit packaged files
+        run: .\.venv\Scripts\python.exe audit_release.py --installer
+      - name: Install Inno Setup
+        run: choco upgrade innosetup --version=6.7.3 --allow-downgrade -y
+      - name: Compile installer
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /Q Dex.iss'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Dex-Windows-x64
+          path: build/release/Dex-Setup-*-x64.exe
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

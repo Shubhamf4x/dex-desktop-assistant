@@ -1,3 +1,4 @@
+param([switch]$InstallerOnly)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 if (!(Test-Path .venv/Scripts/python.exe)) {
@@ -25,7 +26,9 @@ function Get-VerifiedFile($url, $path, $hash) {
 }
 Get-VerifiedFile 'https://github.com/ggml-org/llama.cpp/releases/download/b13170/llama-b13170-bin-win-cpu-x64.zip' 'models/llama.zip' 'A4B0FA83F3CEA21EEC1239C8739EC1494FCFCBF3E5D5A6F62942146D0BF4E780'
 Expand-Archive -LiteralPath models/llama.zip -DestinationPath models/runtime -Force
-Get-VerifiedFile 'https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf' 'models/chat.gguf' '3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597'
+if (!$InstallerOnly) {
+    Get-VerifiedFile 'https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf' 'models/chat.gguf' '3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597'
+}
 Get-VerifiedFile 'https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip' 'models/whisper.zip' 'ECCA07B277D943E9B9F4712856A144B857271A6B333104E511E1988E80DB582B'
 Expand-Archive -LiteralPath models/whisper.zip -DestinationPath models/whisper -Force
 Get-VerifiedFile 'https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.en-q5_1.bin' 'models/ggml-small.en-q5_1.bin' 'bfdff4894dcb76bbf647d56263ea2a96645423f1669176f4844a1bf8e478ad30'

@@ -41,6 +41,16 @@ If the meter stays flat, check Windows microphone permissions for desktop apps. 
 - Screen and clipboard commands process text locally on request. Web searches and website launches use your default browser and send requests to the relevant sites. Chat has no live web retrieval.
 - The repository contains source code and project assets. Model weights, virtual environments, local data, and packaged executables are excluded.
 
+## Code signing policy
+
+The Windows installer for v1.0.0 is unsigned. Dex is seeking approval for the following arrangement for future releases.
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org/).
+
+[Shubhamf4x](https://github.com/Shubhamf4x) is the sole committer, reviewer and signing approver. External contributions require maintainer review. Each signing request requires explicit approval of the source revision and the corresponding [Windows build](https://github.com/Shubhamf4x/dex-desktop-assistant/actions/workflows/windows.yml). Signing requests cover Dex’s own binaries only.
+
+See the [privacy policy](#privacy-and-limits) for local data handling. Installation requests files from [Hugging Face](https://huggingface.co/privacy) and [PyPI](https://policies.python.org/pypi.org/Privacy-Notice/). These services receive standard download requests, including the device’s public IP address.
+
 ## Run from source
 
 Use Windows 10 or 11 x64, Python 3.12 x64 with Tk, and several gigabytes of free disk space. Setup needs internet access to download Python packages, models, and Windows runtimes. A microphone is optional for typed chat.
