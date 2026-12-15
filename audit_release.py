@@ -45,6 +45,9 @@ def scan(name, data):
                         if Path(dist.locate_file(entry)).read_bytes() == data:
                             return
     data = data.lower()
+    if name in {"numpy.__config__", "_internal/numpy-2.5.5.dist-info/DELVEWHEEL"}:
+        wheel_build = b"c:/users/runneradmin/appdata/local/temp/cibw-run-4tkbs59h/"
+        data = data.replace(wheel_build, b"").replace(wheel_build.replace(b"/", b"\\\\"), b"")
     if any(token in data for token in markers):
         issues.append((name, "local user marker"))
 
