@@ -2,11 +2,9 @@
 
 # Dex · Local AI Assistant for Windows
 
-Speak a command, type a question, or save a routine. Dex runs English speech recognition, chat, and voice synthesis on your PC. Once setup finishes, the core assistant works offline without a cloud account or API key.
+Dex is a Windows assistant for voice and text. It runs speech recognition, chat, and voice synthesis on your PC, so you can work offline without an account or API key.
 
-**“Hey Dex, open Calculator then minimize it.”**
-
-Dex routes supported commands directly to Windows. Questions go to a local language model. Generated replies never enter the command dispatcher.
+Use Dex to manage windows, control media, set reminders, and combine frequent tasks into routines. A dedicated command handler performs desktop actions. Text generated during a conversation cannot trigger them.
 
 <br clear="right">
 
@@ -16,45 +14,17 @@ Dex routes supported commands directly to Windows. Questions go to a local langu
 
 1. Run the installer on Windows 10 or 11 x64. Allow 6 GB of free disk space and keep your internet connection active during setup.
 2. Setup includes Python and downloads about 2.5 GB of additional files from Hugging Face and PyPI. It verifies each download with SHA-256. You do not need a developer account, an API key or a separate Python installation.
-3. Launch **Dex** from Start. Type `help` or allow microphone access and say **“Hey Dex, open Calculator.”**
+3. Launch **Dex** from Start. You can type immediately. For voice control, allow microphone access and begin each request with **“Hey Dex”**.
 
 The installer is unsigned. Windows may show an unknown publisher warning. Verify the file against the SHA-256 checksum on the release page. To uninstall, exit Dex from the tray and use **Settings → Apps**. Your personal profile remains on this PC.
 
-## Run from source
-
-Use Windows 10 or 11 x64, Python 3.12 x64 with Tk, and several gigabytes of free disk space. Setup needs internet access to download Python packages, models, and Windows runtimes. A microphone is optional for typed chat.
-
-From PowerShell in the repository folder, run
-
-```powershell
-.\start_dex.bat
-```
-
-On first launch, the script creates a virtual environment, installs dependencies, and checks downloaded model and runtime files against SHA-256 hashes. Keep the terminal open until the Dex window appears. If setup stops, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1` from the project folder to retry.
+## Using Dex
 
 - **Type** in the message box and press **Enter**. Type `help` for the full command list.
 - **Speak** when the listener is ready. Begin every spoken request with **Hey Dex**, even when using the microphone button or **Ctrl+Alt+J**. Say the wake phrase and request together.
 - **Close** the window to keep Dex in the system tray. Right-click the tray icon to toggle hands-free listening or choose **Exit Dex**. Dex starts manually.
 
-## What to try
-
-Use these examples as typed commands. For voice, add “Hey Dex” at the beginning.
-
-| Task | Example |
-| --- | --- |
-| Check an installation | Is Chrome installed? |
-| Launch an app | Open LocalSend |
-| Control playback | Resume Spotify |
-| Adjust Windows audio | Set volume to 30% |
-| Inspect a window | Inspect Calculator |
-| Find a file | Find invoice in Downloads |
-| Read visible text | Explain my screen |
-| Set a reminder | Remind me in 15 minutes to stretch |
-| Save a routine | Save routine work as open Notepad then open Calculator |
-| Replay a routine | Run routine work |
-| Check a calculation | Is 7 × 8 = 54? |
-
-Spotify control needs an active desktop media session. Window controls depend on what each app exposes through Windows UI Automation. For apps outside the Start menu, use **Settings → Add app** to register an executable under a spoken name.
+Use **Settings → Add app** to give an application a spoken name. Spotify playback requires an active desktop media session. Window controls depend on the actions each application exposes through Windows UI Automation.
 
 ## Tune voice and recognition
 
@@ -70,6 +40,18 @@ If the meter stays flat, check Windows microphone permissions for desktop apps. 
 - Settings, optional numerical wake patterns, reminders, shortcuts, saved facts, routines, and diagnostic logs live under `%LOCALAPPDATA%\DexAssistant`. Keep this directory private.
 - Screen and clipboard commands process text locally on request. Web searches and website launches use your default browser and send requests to the relevant sites. Chat has no live web retrieval.
 - The repository contains source code and project assets. Model weights, virtual environments, local data, and packaged executables are excluded.
+
+## Run from source
+
+Use Windows 10 or 11 x64, Python 3.12 x64 with Tk, and several gigabytes of free disk space. Setup needs internet access to download Python packages, models, and Windows runtimes. A microphone is optional for typed chat.
+
+From PowerShell in the repository folder, run
+
+```powershell
+.\start_dex.bat
+```
+
+On first launch, the script creates a virtual environment, installs dependencies, and checks downloaded model and runtime files against SHA-256 hashes. Keep the terminal open until the Dex window appears. If setup stops, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1` from the project folder to retry.
 
 ## Development
 
